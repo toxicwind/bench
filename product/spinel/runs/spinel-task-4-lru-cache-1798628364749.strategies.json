@@ -1,0 +1,21 @@
+{
+ "strategies": [
+  {
+   "name": "demo-fast",
+   "cmd": [
+    "bun",
+    "/home/toxic/pens/bench/product/spinel/src/run-candidate.ts",
+    "--strategy",
+    "demo-fast",
+    "--task",
+    "/home/toxic/pens/bench/product/spinel/tasks/task-4-lru-cache",
+    "--registry",
+    "/home/toxic/pens/bench/product/spinel/strategies/registry.json",
+    "--solve-timeout",
+    "30",
+    "--test-timeout",
+    "60"
+   ]
+  }
+ ]
+}

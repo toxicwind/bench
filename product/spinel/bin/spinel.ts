@@ -10,7 +10,7 @@
  * Results: runs/<ts>.json (machine) + site/index.html (the github.io drop-in —
  * opt-in ONLY for this product, per the AGENTS.md Pages audit).
  *
- * usage: spinel run [battery] | spinel site
+ * usage: spinel run [battery] | spinel site | spinel race <task-dir> [...]
  */
 import { spawnSync } from "node:child_process";
 import * as fs from "node:fs";
@@ -119,6 +119,16 @@ async function main(): Promise<void> {
 		fs.writeFileSync(path.join(SITE, "index.html"), renderSite(data, latest));
 		fs.writeFileSync(path.join(SITE, "latest.json"), data);
 		console.log(`site rendered: ${SITE}/index.html (drop into the pages-enabled repo)`);
+	} else if (cmd === "race") {
+		const raceArgs = process.argv.slice(3);
+		const proc = Bun.spawnSync(["bun", path.join(import.meta.dir, "race.ts"), ...raceArgs], {
+			stdout: "inherit", stderr: "inherit", stdin: "inherit",
+		});
+		process.exit(proc.exitCode ?? 1);
+	} else {
+		console.log("unknown command:", cmd);
+		console.log("usage: spinel run [battery] | spinel site | spinel race <task-dir> [--strategies all|name,...]");
+		process.exit(1);
 	}
 }
 
